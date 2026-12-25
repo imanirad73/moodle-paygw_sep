@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<XMLDB PATH="payment/gateway/sep/db" VERSION="20261225" COMMENT="XMLDB file for Moodle payment/gateway/sep"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="../../../../lib/xmldb/xmldb.xsd"
+>
+  <TABLES>
+    <TABLE NAME="paygw_sep_tx" COMMENT="SEP payment transactions">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="userid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false" COMMENT="User who pays"/>
+        <FIELD NAME="accountid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false" COMMENT="Payment account"/>
+        <FIELD NAME="component" TYPE="char" LENGTH="100" NOTNULL="true" SEQUENCE="false" COMMENT="Component that requested the payment"/>
+        <FIELD NAME="paymentarea" TYPE="char" LENGTH="50" NOTNULL="true" SEQUENCE="false" COMMENT="Payment area of the component"/>
+        <FIELD NAME="itemid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false" COMMENT="Item id within the payment area"/>
+        <FIELD NAME="amount" TYPE="int" LENGTH="15" NOTNULL="true" SEQUENCE="false" COMMENT="Amount requested from SEP, in Rial"/>
+        <FIELD NAME="currency" TYPE="char" LENGTH="3" NOTNULL="true" SEQUENCE="false"/>
+        <FIELD NAME="terminalid" TYPE="char" LENGTH="20" NOTNULL="true" SEQUENCE="false" COMMENT="Terminal the payment was requested for"/>
+        <FIELD NAME="resnum" TYPE="char" LENGTH="50" NOTNULL="false" SEQUENCE="false" COMMENT="Order number (ResNum) sent to SEP, unique"/>
+        <FIELD NAME="token" TYPE="char" LENGTH="100" NOTNULL="false" SEQUENCE="false" COMMENT="Payment token returned by SEP"/>
+        <FIELD NAME="refnum" TYPE="char" LENGTH="100" NOTNULL="false" SEQUENCE="false" COMMENT="Digital receipt (RefNum) of the sale, unique"/>
+        <FIELD NAME="rrn" TYPE="char" LENGTH="30" NOTNULL="false" SEQUENCE="false" COMMENT="Reference number (RRN) of the sale"/>
+        <FIELD NAME="traceno" TYPE="char" LENGTH="30" NOTNULL="false" SEQUENCE="false" COMMENT="Tracking number (TraceNo) of the sale"/>
+        <FIELD NAME="cardpan" TYPE="char" LENGTH="30" NOTNULL="false" SEQUENCE="false" COMMENT="Masked card number reported by SEP"/>
+        <FIELD NAME="affectiveamount" TYPE="int" LENGTH="15" NOTNULL="false" SEQUENCE="false" COMMENT="Amount deducted from the card, as reported by SEP"/>
+        <FIELD NAME="statuscode" TYPE="char" LENGTH="10" NOTNULL="false" SEQUENCE="false" COMMENT="Error code of the token request or status of the return"/>
+        <FIELD NAME="verifycode" TYPE="char" LENGTH="10" NOTNULL="false" SEQUENCE="false" COMMENT="Last result code of verify or reverse"/>
+        <FIELD NAME="status" TYPE="char" LENGTH="20" NOTNULL="true" DEFAULT="new" SEQUENCE="false"/>
+        <FIELD NAME="timeverified" TYPE="int" LENGTH="10" NOTNULL="false" SEQUENCE="false" COMMENT="When SEP confirmed the sale to this site"/>
+        <FIELD NAME="timenotified" TYPE="int" LENGTH="10" NOTNULL="false" SEQUENCE="false" COMMENT="When managers were told about a problem"/>
+        <FIELD NAME="paymentid" TYPE="int" LENGTH="10" NOTNULL="false" SEQUENCE="false" COMMENT="Moodle payment record once delivered"/>
+        <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false"/>
+        <FIELD NAME="timemodified" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+        <KEY NAME="userid" TYPE="foreign" FIELDS="userid" REFTABLE="user" REFFIELDS="id"/>
+        <KEY NAME="accountid" TYPE="foreign" FIELDS="accountid" REFTABLE="payment_accounts" REFFIELDS="id"/>
+        <KEY NAME="paymentid" TYPE="foreign-unique" FIELDS="paymentid" REFTABLE="payments" REFFIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="resnum" UNIQUE="true" FIELDS="resnum"/>
+        <INDEX NAME="refnum" UNIQUE="true" FIELDS="refnum"/>
+        <INDEX NAME="status" UNIQUE="false" FIELDS="status, timecreated"/>
+      </INDEXES>
+    </TABLE>
+  </TABLES>
+</XMLDB>

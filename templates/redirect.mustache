@@ -1,0 +1,45 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template paygw_sep/redirect
+
+    Form that sends the user to the SEP payment page. It is submitted automatically when JavaScript
+    is available; otherwise the user presses the button.
+
+    Context variables required for this template:
+    * action - Address of the SEP payment page
+    * token - Payment token returned by SEP
+    * amount - Formatted amount
+
+    Example context (json):
+    {
+        "action": "https://sep.shaparak.ir/OnlinePG/OnlinePG",
+        "token": "2c3c1fefac5a48geb9f9be7e445dd9b2",
+        "amount": "IRR 1,000,000"
+    }
+}}
+<div class="paygw-sep-redirect py-3">
+    <p>{{#str}} redirecting, paygw_sep {{/str}}</p>
+    <p><strong>{{#str}} amount, paygw_sep {{/str}}:</strong> {{amount}}</p>
+    <form id="paygw-sep-redirect-{{uniqid}}" method="post" action="{{action}}">
+        <input type="hidden" name="Token" value="{{token}}">
+        <button type="submit" class="btn btn-primary">{{#str}} gotobank, paygw_sep {{/str}}</button>
+    </form>
+</div>
+{{#js}}
+document.getElementById('paygw-sep-redirect-{{uniqid}}').submit();
+{{/js}}

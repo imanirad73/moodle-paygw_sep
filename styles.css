@@ -1,0 +1,9 @@
+/* Show the SEP logo at a readable size in the "Select payment type" dialog. */
+.core_payment_gateways_modal .custom-control.sep img.icon,
+.core_payment_gateways_modal .form-check.sep img.icon {
+    width: auto;
+    height: 2.5rem;
+    max-width: 100%;
+    max-height: none;
+    margin: 0;
+}

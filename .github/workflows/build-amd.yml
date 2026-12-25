@@ -1,0 +1,46 @@
+name: Build AMD modules
+
+# Builds amd/build from amd/src with Moodle's Grunt setup and publishes it as an artifact,
+# to be committed with the matching amd/src changes.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Check out Moodle
+        uses: actions/checkout@v4
+        with:
+          repository: moodle/moodle
+          ref: MOODLE_405_STABLE
+          path: moodle
+          fetch-depth: 1
+
+      - name: Check out plugin
+        uses: actions/checkout@v4
+        with:
+          path: moodle/payment/gateway/sep
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: moodle/.nvmrc
+
+      - name: Install Moodle npm dependencies
+        working-directory: moodle
+        run: npm ci --no-audit --no-fund
+
+      - name: Build
+        working-directory: moodle/payment/gateway/sep
+        run: npx grunt amd
+
+      - name: Upload build
+        uses: actions/upload-artifact@v4
+        with:
+          name: amd-build
+          path: moodle/payment/gateway/sep/amd/build
+          if-no-files-found: error
+          retention-days: 7
