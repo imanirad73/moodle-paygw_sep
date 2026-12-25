@@ -56,10 +56,6 @@ $string['paymentsuccessful'] = 'پرداخت شما با موفقیت انجام
 $string['paymenturl'] = 'صفحه پرداخت و سرویس دریافت توکن';
 $string['pluginname'] = 'سپ (پرداخت الکترونیک سامان)';
 $string['pluginname_desc'] = 'افزونه سپ (پرداخت الکترونیک سامان) امکان پرداخت به ریال با همه کارت‌های عضو شبکه شتاب را فراهم می‌کند. شماره ترمینال را در تنظیمات حساب پرداخت وارد کنید. <a href="{$a}">فهرست تراکنش‌ها</a> را نیز ببینید.';
-$string['privacy:metadata:sep'] = 'برای انجام پرداخت، اطلاعاتی به درگاه پرداخت سپ (پرداخت الکترونیک سامان) فرستاده می‌شود. پرداخت‌کننده اطلاعات کارت را در صفحه پرداخت سپ وارد می‌کند.';
-$string['privacy:metadata:sep:amount'] = 'مبلغ پرداخت.';
-$string['privacy:metadata:sep:mobile'] = 'شماره همراه پرداخت‌کننده، فقط در صورتی که در حساب پرداخت فعال شده باشد.';
-$string['privacy:metadata:sep:resnum'] = 'شماره سفارش پرداخت.';
 $string['privacy:metadata:paygw_sep_tx'] = 'پرداخت‌های انجام‌شده از طریق سپ.';
 $string['privacy:metadata:paygw_sep_tx:affectiveamount'] = 'مبلغ کسرشده از کارت، طبق گزارش سپ.';
 $string['privacy:metadata:paygw_sep_tx:amount'] = 'مبلغ پرداخت.';
@@ -78,6 +74,10 @@ $string['privacy:metadata:paygw_sep_tx:timenotified'] = 'زمانی که به م
 $string['privacy:metadata:paygw_sep_tx:timeverified'] = 'زمان تأیید پرداخت توسط سپ.';
 $string['privacy:metadata:paygw_sep_tx:token'] = 'توکن پرداختی که سپ برگرداند.';
 $string['privacy:metadata:paygw_sep_tx:userid'] = 'کاربری که پرداخت را انجام داد.';
+$string['privacy:metadata:sep'] = 'برای انجام پرداخت، اطلاعاتی به درگاه پرداخت سپ (پرداخت الکترونیک سامان) فرستاده می‌شود. پرداخت‌کننده اطلاعات کارت را در صفحه پرداخت سپ وارد می‌کند.';
+$string['privacy:metadata:sep:amount'] = 'مبلغ پرداخت.';
+$string['privacy:metadata:sep:mobile'] = 'شماره همراه پرداخت‌کننده، فقط در صورتی که در حساب پرداخت فعال شده باشد.';
+$string['privacy:metadata:sep:resnum'] = 'شماره سفارش پرداخت.';
 $string['problem_body'] = 'پرداخت {$a->id} سپ (شماره سفارش {$a->resnum}، شماره مرجع {$a->rrn}، رسید دیجیتالی {$a->refnum}) به‌طور خودکار کامل نشد و در وضعیت «{$a->status}» است. سپ درخواست برگشت را فقط تا ۵۰ دقیقه پس از پرداخت می‌پذیرد. اگر پرداخت برگشت داده نشده است، با این شماره‌ها با سپ تماس بگیرید یا مبلغ را به‌صورت دستی به پرداخت‌کننده برگردانید.
 
 تراکنش‌ها: {$a->url}';

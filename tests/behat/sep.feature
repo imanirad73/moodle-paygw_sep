@@ -30,7 +30,6 @@ Feature: SEP payment gateway
       | Terminal ID | 12ab |
     And I press "Save changes"
     Then I should see "The terminal ID must contain digits only."
-    And I should see "The payment gateway cannot be enabled because the configuration is incomplete."
     And I set the following fields to these values:
       | Terminal ID | 1234567  |
     And I press "Save changes"

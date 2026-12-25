@@ -56,10 +56,6 @@ $string['paymentsuccessful'] = 'Your payment was successful. Reference number: {
 $string['paymenturl'] = 'Payment page and token service';
 $string['pluginname'] = 'SEP (Saman Electronic Payment)';
 $string['pluginname_desc'] = 'The SEP (Saman Electronic Payment) plugin lets users pay in Iranian Rial with any Shetab bank card. Enter the terminal ID in the payment account settings. See also the <a href="{$a}">list of transactions</a>.';
-$string['privacy:metadata:sep'] = 'To process a payment, data is sent to the SEP (Saman Electronic Payment) gateway. The payer enters the card details on the SEP payment page.';
-$string['privacy:metadata:sep:amount'] = 'The amount to pay.';
-$string['privacy:metadata:sep:mobile'] = 'The payer\'s mobile number, only if this is enabled in the payment account.';
-$string['privacy:metadata:sep:resnum'] = 'The order number of the payment.';
 $string['privacy:metadata:paygw_sep_tx'] = 'Payments made through SEP.';
 $string['privacy:metadata:paygw_sep_tx:affectiveamount'] = 'The amount taken from the card, as reported by SEP.';
 $string['privacy:metadata:paygw_sep_tx:amount'] = 'The amount of the payment.';
@@ -78,6 +74,10 @@ $string['privacy:metadata:paygw_sep_tx:timenotified'] = 'The time managers were 
 $string['privacy:metadata:paygw_sep_tx:timeverified'] = 'The time SEP confirmed the payment.';
 $string['privacy:metadata:paygw_sep_tx:token'] = 'The payment token returned by SEP.';
 $string['privacy:metadata:paygw_sep_tx:userid'] = 'The user who made the payment.';
+$string['privacy:metadata:sep'] = 'To process a payment, data is sent to the SEP (Saman Electronic Payment) gateway. The payer enters the card details on the SEP payment page.';
+$string['privacy:metadata:sep:amount'] = 'The amount to pay.';
+$string['privacy:metadata:sep:mobile'] = 'The payer\'s mobile number, only if this is enabled in the payment account.';
+$string['privacy:metadata:sep:resnum'] = 'The order number of the payment.';
 $string['problem_body'] = 'The SEP payment {$a->id} (order number {$a->resnum}, reference number {$a->rrn}, digital receipt {$a->refnum}) could not be completed automatically and is in the status "{$a->status}". SEP accepts reversals only within 50 minutes of the payment. If the payment was not reversed, contact SEP with these numbers or refund the payer manually.
 
 Transactions: {$a->url}';
